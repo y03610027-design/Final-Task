@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحث عن الذكاء الاصطناعي للمطورين | دينا محمد محمود العزب - 2502166</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F6F4EF;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #ECE9E0;
+            --bg-elevated: #FAF9F6;
+            --text-main: #141619;
+            --text-secondary: #3D434A;
+            --text-muted: #6B727B;
+            --brand-primary: #0F4C5C;
+            --brand-secondary: #1D6F86;
+            --brand-accent: #C84B31;
+            --border-color: #DCD8CE;
+            --border-strong: #C5C0B4;
+            --shadow-sm: 0 2px 8px rgba(20, 22, 25, 0.04);
+            --shadow-md: 0 12px 32px rgba(20, 22, 25, 0.07);
+            --table-header: #141619;
+            --table-stripe: #FAF9F6;
+            --table-hover: #EFECE3;
+            --mono-font: 'IBM Plex Mono', monospace;
+            --sans-font: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+            --base-size: 16px;
+        }
+
+        body.dark-mode {
+            --bg-primary: #0D0F12;
+            --bg-card: #15181E;
+            --bg-subtle: #1D2129;
+            --bg-elevated: #191D24;
+            --text-main: #F3F2EE;
+            --text-secondary: #B8BCC4;
+            --text-muted: #848B96;
+            --brand-primary: #56B4D3;
+            --brand-secondary: #74C69D;
+            --brand-accent: #E07A5F;
+            --border-color: #272C35;
+            --border-strong: #383F4B;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.45);
+            --table-header: #1D2129;
+            --table-stripe: #181B22;
+            --table-hover: #222731;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: var(--base-size);
+        }
+
+        body {
+            font-family: var(--sans-font);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.85;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        body.gate-locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .mono {
+            font-family: var(--mono-font);
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* ================= WELCOME GATE (PRE-ENTRY) ================= */
+        .welcome-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: #101317;
+            color: #F3F2EE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+        }
+
+        .welcome-gate.dismissed {
+            opacity: 0;
+            transform: translateY(-24px) scale(1.02);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #gateCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        .gate-card {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+            width: 100%;
+            background: rgba(21, 24, 30, 0.88);
+            backdrop-filter: blur(16px);
+            border: 1px solid #2D333E;
+            border-radius: 20px;
+            padding: 2.25rem;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+        }
+
+        .gate-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #2A303A;
+            margin-bottom: 1.5rem;
+        }
+
+        .gate-logo {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            background: #FFFFFF;
+            padding: 5px;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .gate-kicker {
+            font-family: var(--mono-font);
+            font-size: 0.75rem;
+            color: #E07A5F;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        .gate-title {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            line-height: 1.35;
+            color: #FFFFFF;
+            margin-bottom: 0.75rem;
+        }
+
+        .gate-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0.75rem;
+            background: #101317;
+            border: 1px solid #252A33;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 1.35rem;
+            font-size: 0.88rem;
+            color: #C7CBD3;
+        }
+
+        .gate-meta span.lbl {
+            display: block;
+            font-size: 0.72rem;
+            color: #7E8794;
+        }
+
+        .gate-input-row {
+            display: flex;
+            gap: 0.65rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .gate-input {
+            flex: 1;
+            min-width: 200px;
+            background: #0D0F12;
+            border: 1px solid #333A46;
+            color: #FFFFFF;
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .gate-input:focus {
+            border-color: #56B4D3;
+        }
+
+        .gate-btn {
+            background: #C84B31;
+            color: #FFFFFF;
+            border: none;
+            padding: 0.78rem 1.5rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .gate-btn:hover {
+            background: #D95B40;
+            transform: translateY(-2px);
+        }
+
+        .gate-welcome-output {
+            display: none;
+            margin-top: 1.15rem;
+            padding: 1rem 1.15rem;
+            background: rgba(86, 180, 211, 0.1);
+            border-right: 3px solid #56B4D3;
+            border-radius: 10px;
+            color: #E6F4F8;
+            font-size: 0.96rem;
+            line-height: 1.7;
+            animation: fadeSlideUp 0.35s ease;
+        }
+
+        .gate-welcome-output.visible {
+            display: block;
+        }
+
+        .gate-enter-now {
+            margin-top: 0.85rem;
+            background: #56B4D3;
+            color: #0D0F12;
+            border: none;
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .gate-enter-now:hover {
+            background: #7AC8E2;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= TOP PROGRESS & NAVBAR ================= */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: transparent;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 3px;
+            background: var(--brand-accent);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(246, 244, 239, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.65rem 1.25rem;
+            transition: background-color 0.3s ease;
+        }
+
+        body.dark-mode .navbar {
+            background: rgba(13, 15, 18, 0.92);
+        }
+
+        .nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 800;
+            font-size: 0.98rem;
+            color: var(--text-main);
+        }
+
+        .nav-brand-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--brand-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.86rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            color: var(--brand-primary);
+            background: var(--bg-subtle);
+            border-color: var(--border-color);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .ctrl-btn {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.7rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+        }
+
+        /* ================= MAIN LAYOUT ================= */
+        .main-container {
+            max-width: 1100px;
+            margin: 1.75rem auto 4rem;
+            padding: 0 1.25rem;
+        }
+
+        /* ================= HERO EDITORIAL GRID ================= */
+        .hero-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .hero-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.75rem;
+        }
+
+        .institute-info {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .institute-logo {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            background: #FFFFFF;
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .institute-text p {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .institute-text span {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .badge-task {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-strong);
+            color: var(--brand-accent);
+            padding: 0.25rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-card h1 {
+            font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+            font-weight: 900;
+            line-height: 1.3;
+            color: var(--text-main);
+            margin-bottom: 1.25rem;
+        }
+
+        .student-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            background: var(--bg-elevated);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.25rem;
+        }
+
+        .student-meta-item span.meta-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .student-meta-item p {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        /* In-page Welcome Action Box (Rubric Requirement) */
+        .welcome-action-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .welcome-trigger-btn {
+            background: var(--brand-accent);
+            color: #FFFFFF;
+            border: none;
+            padding: 0.7rem 1.3rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .welcome-trigger-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.94;
+        }
+
+        .welcome-message-box {
+            margin-top: 1rem;
+            padding: 0.95rem 1.15rem;
+            background: var(--bg-subtle);
+            border-right: 4px solid var(--brand-primary);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            display: none;
+        }
+
+        .welcome-message-box.show {
+            display: block;
+            animation: fadeSlideUp 0.3s ease;
+        }
+
+        /* ================= INTERACTIVE MOUSE-REVEAL CANVAS ================= */
+        .reveal-stage {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            background: #111418;
+            aspect-ratio: 4 / 3;
+            cursor: crosshair;
+            user-select: none;
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+        }
+
+        #heroRevealCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .reveal-hud {
+            position: absolute;
+            bottom: 0.65rem;
+            left: 0.65rem;
+            right: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(16, 19, 23, 0.82);
+            backdrop-filter: blur(8px);
+            padding: 0.45rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #E2E6EC;
+            font-size: 0.76rem;
+            pointer-events: auto;
+        }
+
+        .reveal-toggle-btn {
+            background: #C84B31;
+            color: #FFFFFF;
+            border: none;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= SECTIONS & COLLAPSIBLE HEADERS ================= */
+        .section-card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 1.25rem;
+        }
+
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-num {
+            font-family: var(--mono-font);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--brand-accent);
+            background: var(--bg-subtle);
+            padding: 0.25rem 0.55rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-card h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--brand-primary);
+            margin: 0;
+        }
+
+        .collapse-btn {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.8rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .collapse-btn:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+        }
+
+        .section-body.collapsed {
+            display: none;
+        }
+
+        .section-card h3 {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 1.75rem 0 0.75rem;
+            padding-right: 0.85rem;
+            border-right: 4px solid var(--brand-accent);
+        }
+
+        .section-card p {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .section-card strong, .section-card b {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .section-card a {
+            color: var(--brand-primary);
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .section-card a:hover {
+            color: var(--brand-accent);
+        }
+
+        .content-list {
+            margin: 0.75rem 1.4rem 1.25rem 0;
+            color: var(--text-secondary);
+        }
+
+        .content-list li {
+            margin-bottom: 0.6rem;
+            font-size: 1rem;
+        }
+
+        /* ================= SCROLL-SYNCHRONIZED VIDEO SCRUBBER STAGE ================= */
+        .video-scrub-module {
+            margin: 1.75rem 0;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .scrub-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.7rem 1rem;
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.82rem;
+        }
+
+        .scrub-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #16A34A;
+            display: inline-block;
+        }
+
+        .scrub-canvas-wrap {
+            position: relative;
+            background: #0F1216;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .scrub-canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .scrub-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .scrub-play-btn {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        body.dark-mode .scrub-play-btn {
+            color: #0D0F12;
+        }
+
+        .scrub-range {
+            flex: 1;
+            min-width: 140px;
+            accent-color: var(--brand-accent);
+            cursor: pointer;
+        }
+
+        .scrub-caption {
+            padding: 0.65rem 1rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        /* ================= INTERACTIVE STATS & TABLES ================= */
+        .view-switcher {
+            display: inline-flex;
+            background: var(--bg-subtle);
+            padding: 0.25rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.25rem;
+            gap: 0.25rem;
+        }
+
+        .switch-tab {
+            background: transparent;
+            border: none;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .switch-tab.active {
+            background: var(--bg-card);
+            color: var(--brand-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stats-bars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .stat-bar-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.1rem;
+        }
+
+        .stat-bar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            gap: 0.5rem;
+        }
+
+        .stat-bar-label {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .stat-bar-val {
+            font-family: var(--mono-font);
+            font-weight: 600;
+            color: var(--brand-accent);
+            font-size: 1.05rem;
+        }
+
+        .stat-track {
+            height: 8px;
+            background: var(--bg-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: var(--brand-primary);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .stat-bar-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.94rem;
+        }
+
+        th {
+            background-color: var(--table-header);
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 0.9rem 1rem;
+        }
+
+        td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background-color: var(--table-stripe);
+        }
+
+        tr:hover td {
+            background-color: var(--table-hover);
+        }
+
+        /* ================= INTERACTIVE QUIZ ================= */
+        .quiz-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quiz-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.15rem;
+        }
+
+        .quiz-q {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .quiz-opt {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt:hover {
+            border-color: var(--brand-primary);
+        }
+
+        .quiz-opt.correct {
+            background: #16A34A;
+            color: #FFFFFF;
+            border-color: #16A34A;
+        }
+
+        .quiz-opt.wrong {
+            background: #DC2626;
+            color: #FFFFFF;
+            border-color: #DC2626;
+        }
+
+        .quiz-feedback {
+            margin-top: 0.6rem;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        /* ================= REFERENCES & FOOTER ================= */
+        .references-list {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .references-list li {
+            background: var(--bg-elevated);
+            padding: 0.85rem 1.1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .references-list li:hover {
+            transform: translateX(-4px);
+            border-color: var(--brand-primary);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .hero-card, .section-card, .gate-card {
+                padding: 1.35rem 1rem;
+            }
+            .student-meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="gate-locked">
+
+    <!-- ================= 1. PRE-ENTRY INTERACTIVE WELCOME GATE ================= -->
+    <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="gateHeading">
+        <canvas id="gateCanvas"></canvas>
+        <div class="gate-card">
+            <div class="gate-header">
+                <div>
+                    <div class="gate-kicker">DELTA INSTITUTE // FINAL INTERACTIVE TASK</div>
+                    <p style="font-weight:700; color:#E2E6EC; font-size:0.95rem;">معهد الدلتا العالي للنظم والمعلومات الإدارية والمحاسبية بالمنصورة</p>
+                </div>
+                <img src="delta-logo.jpg" alt="شعار معهد الدلتا العالي" class="gate-logo">
+            </div>
+
+            <h2 class="gate-title" id="gateHeading">بوابة الدخول التفاعلية: بحث الذكاء الاصطناعي للمطورين</h2>
+
+            <div class="gate-meta">
+                <div><span class="lbl">إعداد الطالبة</span><strong>دينا محمد محمود العزب</strong></div>
+                <div><span class="lbl">الرقم الجامعي</span><strong class="mono">2502166</strong></div>
+                <div><span class="lbl">السكشن</span><strong class="mono">55</strong></div>
+                <div><span class="lbl">تحت إشراف</span><strong>د. مها زغلول</strong></div>
+            </div>
+
+            <div class="gate-input-row">
+                <input type="text" id="visitorNameInput" class="gate-input" placeholder="اكتب اسمك هنا لتخصيص رسالة الترحيب (اختياري)...">
+                <button type="button" id="gateWelcomeBtn" class="gate-btn">عرض الرسالة الترحيبية</button>
+            </div>
+
+            <div id="gateWelcomeOutput" class="gate-welcome-output">
+                <p id="gateWelcomeText"></p>
+                <button type="button" id="enterMainSiteBtn" class="gate-enter-now">الدخول إلى البحث التفاعلي ←</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط تقدم القراءة -->
+    <div class="progress-container">
+        <div class="progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- شريط التنقل العلوي -->
+    <nav class="navbar" aria-label="التنقل الرئيسي">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <span class="nav-brand-dot"></span>
+                <span>الذكاء الاصطناعي للمطورين</span>
+            </div>
+            <div class="nav-links">
+                <a href="#intro" class="nav-btn">المقدمة</a>
+                <a href="#topic" class="nav-btn">عرض الموضوع</a>
+                <a href="#tables" class="nav-btn">الجداول والمؤشرات</a>
+                <a href="#quiz" class="nav-btn">اختبر فهمك</a>
+                <a href="#references" class="nav-btn">المراجع</a>
+            </div>
+            <div class="nav-controls">
+                <button type="button" class="ctrl-btn" id="fontDecreaseBtn" title="تصغير الخط">A-</button>
+                <button type="button" class="ctrl-btn" id="fontIncreaseBtn" title="تكبير الخط">A+</button>
+                <button type="button" class="ctrl-btn" id="themeToggleBtn">الوضع الليلي</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+
+        <!-- ================= 2. HERO WITH INTERACTIVE MOUSE-REVEAL CANVAS ================= -->
+        <header class="hero-card">
+            <div class="hero-header-bar">
+                <div class="institute-info">
+                    <img src="delta-logo.jpg" alt="شعار معهد الدلتا العالي للنظم والمعلومات الإدارية والمحاسبية بالمنصورة" class="institute-logo">
+                    <div class="institute-text">
+                        <p>معهد الدلتا العالي للنظم والمعلومات الإدارية والمحاسبية بالمنصورة</p>
+                        <span>مقرر: تطبيقات الإنترنت والمنصات الإلكترونية</span>
+                    </div>
+                </div>
+                <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">SYS // RESEARCH_BUILD_2026</span>
+            </div>
+
+            <div class="hero-grid">
+                <div>
+                    <span class="badge-task">تقرير بحثي تفاعلي (CSS + JavaScript)</span>
+                    <h1>بحث عن: الذكاء الاصطناعي للمطورين</h1>
+
+                    <div class="student-meta-grid">
+                        <div class="student-meta-item">
+                            <span class="meta-label">إعداد الطالبة</span>
+                            <p>دينا محمد محمود العزب</p>
+                        </div>
+                        <div class="student-meta-item">
+                            <span class="meta-label">الرقم الجامعي</span>
+                            <p class="mono">2502166</p>
+                        </div>
+                        <div class="student-meta-item">
+                            <span class="meta-label">السكشن</span>
+                            <p class="mono">55</p>
+                        </div>
+                        <div class="student-meta-item">
+                            <span class="meta-label">تحت إشراف</span>
+                            <p>دكتورة / مها زغلول</p>
+                        </div>
+                    </div>
+
+                    <div class="welcome-action-bar">
+                        <button type="button" id="inPageWelcomeBtn" class="welcome-trigger-btn">إظهار / تحديث الرسالة الترحيبية</button>
+                        <button type="button" id="reopenGateBtn" class="ctrl-btn">إعادة فتح بوابة الدخول</button>
+                    </div>
+
+                    <div id="inPageWelcomeBox" class="welcome-message-box" role="status"></div>
+                </div>
+
+                <!-- Interactive Mouse-Reveal Picture -->
+                <div>
+                    <div class="reveal-stage" id="revealStage">
+                        <canvas id="heroRevealCanvas" width="480" height="360"></canvas>
+                        <div class="reveal-hud">
+                            <span class="mono" id="revealCoords">حرك الماوس لاكتشاف الصورة • 0%</span>
+                            <button type="button" class="reveal-toggle-btn" id="revealFullBtn">إظهار كامل</button>
+                        </div>
+                    </div>
+                    <p style="font-size:0.82rem; color:var(--text-muted); text-align:center; margin-top:0.5rem;">
+                        حرّك المؤشر فوق اللوحة لاكتشاف تفاصيل الذكاء الاصطناعي للمطورين تفاعلياً
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= 3. INTRO SECTION ================= -->
+        <section id="intro" class="section-card">
+            <div class="section-header-row">
+                <div class="section-title-wrap">
+                    <span class="section-num">01</span>
+                    <h2>مقدمة</h2>
+                </div>
+                <button type="button" class="collapse-btn" data-target="introBody">إخفاء القسم</button>
+            </div>
+
+            <div class="section-body" id="introBody">
+                <p>
+                    لقد أصبح <strong>الذكاء الاصطناعي (Artificial Intelligence - AI)</strong> مصطلحًا شاملًا للتطبيقات التي تؤدي مهامًا مُعقدة كانت تتطلب في الماضي إدخالات بشرية، مثل <b>التواصل مع العملاء عبر الإنترنت</b> أو ممارسة لعبة الشطرنج. ويُستخدم غالبًا هذا المصطلح بالتبادل مع مجالاته الفرعية، والتي تشمل <strong>التعلم الآلي (Machine Learning - ML)</strong> و<b>التعلم العميق (Deep Learning)</b> وفق ما يوضحه <a href="https://www.oracle.com/middleeast-ar/developer/ai-developers/" target="_blank" rel="noopener noreferrer">دليل الذكاء الاصطناعي والمطورين من Oracle</a>.
+                </p>
+
+                <p>
+                    ومع ذلك، هناك اختلافات جوهرية؛ فعلى سبيل المثال، يُركز <strong>التعلم الآلي</strong> على إنشاء أنظمة تتعلم أو تحسّن من أدائها استنادًا إلى البيانات التي تستهلكها. ومن المهم أن نلاحظ أنه على الرغم من أن <b>كل سُبل التعلم الآلي ما هي إلا ذكاء اصطناعي، فإنه ليس كل ذكاء اصطناعي يُعد تعلمًا آليًا</b>.
+                </p>
+
+                <p>
+                    وللحصول على القيمة الكاملة من الذكاء الاصطناعي، تقوم العديد من الشركات باستثمارات كبيرة في فرق <strong>علوم البيانات (Data Science)</strong>، حيث يجمع علم البيانات بين <b>الإحصاءات</b> و<b>علوم الكمبيوتر</b> و<b>المعرفة بالأعمال</b> لاستخلاص القيمة الفعلية من مصادر البيانات المختلفة كما يذكر <a href="https://www.oracle.com/middleeast-ar/artificial-intelligence/" target="_blank" rel="noopener noreferrer">مركز أساسيات الذكاء الاصطناعي في Oracle</a>.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= 4. MAIN TOPIC WITH SCROLL-SYNCED VIDEO SCRUBBERS ================= -->
+        <section id="topic" class="section-card">
+            <div class="section-header-row">
+                <div class="section-title-wrap">
+                    <span class="section-num">02</span>
+                    <h2>عرض الموضوع</h2>
+                </div>
+                <button type="button" class="collapse-btn" data-target="topicBody">إخفاء القسم</button>
+            </div>
+
+            <div class="section-body" id="topicBody">
+                <h3>1. الذكاء الاصطناعي والمطورون</h3>
+                <p>
+                    يستخدم <strong>المطورون</strong> الذكاء الاصطناعي لأداء المهام التي يتم تنفيذها يدويًا <b>بكفاءة أكبر</b>، والتواصل مع العملاء، وتحديد الأنماط، وحل المشكلات المعقدة. وللبدء في استخدام الذكاء الاصطناعي، يجب أن يكون للمطورين <strong>خلفية في الرياضيات</strong> ويشعرون بالراحة في التعامل مع <b>الخوارزميات (Algorithms)</b> وفق <a href="https://www.oracle.com/middleeast-ar/developer/ai-developers/" target="_blank" rel="noopener noreferrer">تقرير Oracle للمطورين</a>.
+                </p>
+                <p>
+                    عند البدء باستخدام الذكاء الاصطناعي لإنشاء تطبيق برمجي، يساعد التركيز على <b>البدء على نطاق صغير</b>؛ فمن خلال بناء مشروع بسيط نسبيًا مثل لعبة <strong>Tic-Tac-Toe</strong>، ستتعلم أساسيات الذكاء الاصطناعي خطوة بخطوة. ويُعد <b>التعلم عن طريق الممارسة</b> وسيلة رائعة لتحسين أي مهارة برمجية، وبمجرد الانتهاء من مشروع صغير أو أكثر بنجاح، لا توجد حدود للمكان الذي يمكن أن يأخذك فيه الذكاء الاصطناعي.
+                </p>
+
+                <!-- Scroll-Synced Video Scrubber 1 -->
+                <div class="video-scrub-module" data-scrub-id="dev">
+                    <div class="scrub-topbar">
+                        <span class="scrub-status"><span class="pulse-dot"></span> مزامنة حية مع التمرير (Scroll-Sync)</span>
+                        <span class="mono" id="frameLabel-dev">FRAME 01 / 48</span>
+                    </div>
+                    <div class="scrub-canvas-wrap">
+                        <canvas class="scrub-canvas" id="canvas-dev" width="480" height="270"></canvas>
+                    </div>
+                    <div class="scrub-controls">
+                        <button type="button" class="scrub-play-btn" data-play="dev">تشغيل تلقائي</button>
+                        <input type="range" class="scrub-range" id="range-dev" min="0" max="47" value="0" aria-label="التحكم في إطارات فيديو المطورين">
+                    </div>
+                    <div class="scrub-caption">شكل (1): توظيف أدوات الذكاء الاصطناعي في تطوير البرمجيات وتحسين كفاءة المطورين (حرّك التمرير أو الشريط للمعاينة)</div>
+                </div>
+
+                <h3>2. كيف يمكن لتقنية الذكاء الاصطناعي مساعدة المؤسسات</h3>
+                <p>
+                    إن <strong>المبدأ الرئيسي للذكاء الاصطناعي</strong> هو أن يحاكي ويتخطى الطريقة التي يستوعب ويتفاعل بها البشر مع العالم من حولنا، وهو الأمر الذي أصبح سريعًا <b>الركيزة الأساسية لتحقيق الابتكار</b>. وبعد أن أصبح الذكاء الاصطناعي مزودًا بأشكال عدة من التعلم الآلي التي تتعرف على أنماط البيانات بما يُمكّن من عمل التنبؤات، يمكنه إضافة قيمة مباشرة إلى الأعمال من خلال (<a href="https://www.oracle.com/sa-ar/artificial-intelligence/what-is-ai/" target="_blank" rel="noopener noreferrer">ما هو الذكاء الاصطناعي - Oracle</a>):
+                </p>
+                <ul class="content-list">
+                    <li><strong>توفير فهم أكثر شمولية</strong> لفيض البيانات المتوفرة داخل المؤسسة.</li>
+                    <li><strong>الاعتماد على التنبؤات الدقيقة</strong> من أجل <b>أتمتة المهام ذات التعقيد الشديد</b> فضلًا عن المهام المعتادة والروتينية.</li>
+                </ul>
+
+                <h3>3. الذكاء الاصطناعي في سماء المؤسسات</h3>
+                <p>
+                    تعمل تكنولوجيا <strong>الذكاء الاصطناعي</strong> على تحسين أداء المؤسسات وإنتاجيتها عن طريق <b>أتمتة العمليات أو المهام</b> التي كانت تتطلب القوة البشرية فيما مضى، كما يمكن للذكاء الاصطناعي فهم البيانات على نطاق واسع لا يمكن لأي إنسان تحقيقه بمفرده. فعلى سبيل المثال، تستخدم شركة <strong>Netflix</strong> التعلم الآلي لتوفير مستوى متقدم من التخصيص، مما ساعد الشركة على <b>تنمية قاعدة عملائها بأكثر من 25 بالمائة</b> (<a href="https://www.linkedin.com/pulse/how-netflix-uses-ai-data-conquer-world-mario-gavira/" target="_blank" rel="noopener noreferrer">دراسة حالة Netflix والذكاء الاصطناعي</a>).
+                </p>
+                <p>
+                    وقد جعلت معظم الشركات من <b>علوم البيانات أولوية استراتيجية</b> لها وما زالت تستثمر فيها بشكل كبير. ففي <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/global-survey-the-state-of-ai-in-2021" target="_blank" rel="noopener noreferrer">استطلاع رأي منظمة McKinsey لعام 2021 عن حالة الذكاء الاصطناعي</a>، تبيّن أن الشركات التي أبلغت عن تبني الذكاء الاصطناعي في وظيفة واحدة على الأقل زادت إلى <strong>56 بالمائة</strong> (بزيادة عن <b>50 بالمائة</b> في السنة السابقة). بالإضافة إلى ذلك، أفاد <strong>27 في المائة</strong> من المستجيبين أن <b>5 في المائة على الأقل من الأرباح</b> يمكن أن تُعزى إلى الذكاء الاصطناعي، بزيادة عن <b>22 في المائة</b> في العام السابق.
+                </p>
+
+                <!-- Scroll-Synced Video Scrubber 2 -->
+                <div class="video-scrub-module" data-scrub-id="ent">
+                    <div class="scrub-topbar">
+                        <span class="scrub-status"><span class="pulse-dot"></span> مزامنة حية مع التمرير (Scroll-Sync)</span>
+                        <span class="mono" id="frameLabel-ent">FRAME 01 / 48</span>
+                    </div>
+                    <div class="scrub-canvas-wrap">
+                        <canvas class="scrub-canvas" id="canvas-ent" width="480" height="270"></canvas>
+                    </div>
+                    <div class="scrub-controls">
+                        <button type="button" class="scrub-play-btn" data-play="ent">تشغيل تلقائي</button>
+                        <input type="range" class="scrub-range" id="range-ent" min="0" max="47" value="0" aria-label="التحكم في إطارات فيديو المؤسسات">
+                    </div>
+                    <div class="scrub-caption">شكل (2): دور الذكاء الاصطناعي والتعلم الآلي في تحليل البيانات الضخمة وأتمتة أعمال المؤسسات</div>
+                </div>
+
+                <p>
+                    ويقدم الذكاء الاصطناعي قيمة ملموسة لمعظم الوظائف والأعمال والمجالات، فهو يشمل تطبيقات عامة وتطبيقات لمجالات معينة مثل (<a href="https://www.oracle.com/middleeast-ar/artificial-intelligence/" target="_blank" rel="noopener noreferrer">تطبيقات الذكاء الاصطناعي - Oracle</a>):
+                </p>
+                <ul class="content-list">
+                    <li><strong>التنبؤ بالقيمة الدائمة للعميل:</strong> استخدام البيانات الخاصة بالمعاملات والبيانات الديموغرافية للتنبؤ بمدى إنفاق عملاء معينين على مدى علاقتهم مع الشركة.</li>
+                    <li><strong>تحسين الأسعار ديناميكيًا:</strong> ضبط وتطوير التسعير استنادًا إلى <b>سلوك العميل وتفضيلاته</b>.</li>
+                    <li><strong>التشخيص الطبي بالرؤية الحاسوبية:</strong> استخدام خاصية <b>التعرف على الصور</b> لتحليل صور الأشعة السينية لاكتشاف علامات السرطان مبكرًا.</li>
+                </ul>
+
+                <h3>4. كيف تستخدم الشركات الذكاء الاصطناعي</h3>
+                <p>
+                    وفقًا لـ <a href="https://hbr.org/2017/04/how-companies-are-already-using-ai" target="_blank" rel="noopener noreferrer">مراجعة أعمال هارفارد (Harvard Business Review)</a>، تستخدم الشركات الذكاء الاصطناعي في المقام الأول من أجل تحقيق الأهداف التشغيلية التالية:
+                </p>
+                <ul class="content-list">
+                    <li><b>الكشف عن التدخلات الأمنية وردعها</b> بنسبة <strong>44 بالمائة</strong>.</li>
+                    <li><b>حل المشكلات التقنية للمستخدمين</b> بنسبة <strong>41 بالمائة</strong>.</li>
+                    <li><b>الحد من أعمال إدارة الإنتاج</b> بنسبة <strong>34 بالمائة</strong>.</li>
+                    <li><b>قياس الامتثال الداخلي</b> عند استخدام الموردين المعتمدين بنسبة <strong>34 بالمائة</strong>.</li>
+                </ul>
+
+                <h3>5. ما العوامل الدافعة لاعتماد الذكاء الاصطناعي؟</h3>
+                <p>
+                    هناك <strong>ثلاثة عوامل رئيسية</strong> تحث على تطوير واعتماد الذكاء الاصطناعي عبر مختلف الصناعات (<a href="https://www.oracle.com/sa-ar/artificial-intelligence/what-is-ai/" target="_blank" rel="noopener noreferrer">العوامل الدافعة للذكاء الاصطناعي - Oracle</a>):
+                </p>
+                <ul class="content-list">
+                    <li><strong>توفر إمكانية الحوسبة عالية الأداء بسهولة وبأسعار معقولة:</strong> إن وفرة قدرة الحوسبة السحابية مكّن الشركات من الوصول السهل للقدرة الحوسبية بأداء عالٍ وبأسعار معقولة، بعد أن كانت بيئات الحوسبة سابقًا غير قائمة على السحابة وتحتاج إلى تكاليف باهظة.</li>
+                    <li><strong>وجود كميات كبيرة من البيانات المتاحة للتعلم:</strong> يحتاج الذكاء الاصطناعي إلى التعلم من خلال الكثير من البيانات لإجراء التنبؤات الصحيحة، وتتيح سهولة تسمية البيانات والتخزين والمعالجة الميسورة التكلفة للبيانات المنظمة وغير المنظمة مزيدًا من التدريب وإنشاء الخوارزميات.</li>
+                    <li><strong>توفر تقنية الذكاء الاصطناعي التطبيقي ميزة تنافسية:</strong> تدرك الشركات بشكل متزايد الميزة التنافسية لتطبيق رؤى الذكاء الاصطناعي على أهداف الأعمال، حيث تساعد التوصيات المستهدفة على <b>اتخاذ قرارات أفضل بشكل أسرع</b>، وخفض التكاليف، وتقليل المخاطر، وتسريع وقت الوصول إلى السوق.</li>
+                </ul>
+
+                <h3>6. التدريب على نموذج الذكاء الاصطناعي وتطويره</h3>
+                <p>
+                    توجد مراحل متعددة في تطوير <strong>نماذج التعلم الآلي</strong> ونشرها، بما في ذلك <b>التدريب (Training)</b> و<b>الاستنتاج (Inference)</b>. ويشير التدريب على الذكاء الاصطناعي والاستنتاج إلى عملية تجربة نماذج التعلم الآلي لحل مشكلة محددة (<a href="https://www.oracle.com/middleeast-ar/artificial-intelligence/" target="_blank" rel="noopener noreferrer">تطوير نماذج الذكاء الاصطناعي - Oracle</a>).
+                </p>
+                <p>
+                    على سبيل المثال، قد يُجرب <strong>مهندس التعلم الآلي</strong> نماذج مرشحين مختلفة لمشكلة في <b>رؤية الكمبيوتر (Computer Vision)</b>، مثل اكتشاف كسور العظام على صور الأشعة السينية. ولتحسين دقة هذه النماذج، يقوم المهندس بتغذية البيانات إلى النماذج و<b>ضبط المعلمات (Hyperparameter Tuning)</b> حتى تفي بحد محدد مسبقًا، وتتطور احتياجات التدريب هذه — التي يتم قياسها حسب تعقيد النموذج — بشكل كبير كل عام.
+                </p>
+
+                <!-- Scroll-Synced Video Scrubber 3 -->
+                <div class="video-scrub-module" data-scrub-id="train">
+                    <div class="scrub-topbar">
+                        <span class="scrub-status"><span class="pulse-dot"></span> مزامنة حية مع التمرير (Scroll-Sync)</span>
+                        <span class="mono" id="frameLabel-train">FRAME 01 / 48</span>
+                    </div>
+                    <div class="scrub-canvas-wrap">
+                        <canvas class="scrub-canvas" id="canvas-train" width="480" height="270"></canvas>
+                    </div>
+                    <div class="scrub-controls">
+                        <button type="button" class="scrub-play-btn" data-play="train">تشغيل تلقائي</button>
+                        <input type="range" class="scrub-range" id="range-train" min="0" max="47" value="0" aria-label="التحكم في إطارات فيديو تدريب النماذج">
+                    </div>
+                    <div class="scrub-caption">شكل (3): عملية تدريب نماذج التعلم الآلي والاستنتاج لضبط المعلمات والوصول إلى أعلى دقة</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. TABLES & INTERACTIVE STATS ================= -->
+        <section id="tables" class="section-card">
+            <div class="section-header-row">
+                <div class="section-title-wrap">
+                    <span class="section-num">03</span>
+                    <h2>ملخص ومقارنات البحث</h2>
+                </div>
+                <button type="button" class="collapse-btn" data-target="tablesBody">إخفاء القسم</button>
+            </div>
+
+            <div class="section-body" id="tablesBody">
+                <div class="view-switcher" role="tablist">
+                    <button type="button" class="switch-tab active" data-view="both">عرض الجداول والمؤشرات معاً</button>
+                    <button type="button" class="switch-tab" data-view="bars">المؤشرات التفاعلية فقط</button>
+                    <button type="button" class="switch-tab" data-view="tables">الجداول التفصيلية فقط</button>
+                </div>
+
+                <div id="interactiveBarsWrap">
+                    <h3>مؤشرات تبني الذكاء الاصطناعي في المؤسسات (تمثيل بصري تفاعلي)</h3>
+                    <div class="stats-bars-grid">
+                        <div class="stat-bar-card">
+                            <div class="stat-bar-top">
+                                <span class="stat-bar-label">تبني الذكاء الاصطناعي في وظيفة واحدة+ (McKinsey)</span>
+                                <span class="stat-bar-val">56%</span>
+                            </div>
+                            <div class="stat-track"><div class="stat-fill" data-width="56%"></div></div>
+                            <div class="stat-bar-sub">ارتفع من 50% في العام السابق</div>
+                        </div>
+                        <div class="stat-bar-card">
+                            <div class="stat-bar-top">
+                                <span class="stat-bar-label">الكشف عن التدخلات الأمنية وردعها (HBR)</span>
+                                <span class="stat-bar-val">44%</span>
+                            </div>
+                            <div class="stat-track"><div class="stat-fill" data-width="44%"></div></div>
+                            <div class="stat-bar-sub">المرتبة الأولى في استخدامات الشركات</div>
+                        </div>
+                        <div class="stat-bar-card">
+                            <div class="stat-bar-top">
+                                <span class="stat-bar-label">حل المشكلات التقنية للمستخدمين (HBR)</span>
+                                <span class="stat-bar-val">41%</span>
+                            </div>
+                            <div class="stat-track"><div class="stat-fill" data-width="41%"></div></div>
+                            <div class="stat-bar-sub">رفع كفاءة الدعم الفني وتقنية المعلومات</div>
+                        </div>
+                        <div class="stat-bar-card">
+                            <div class="stat-bar-top">
+                                <span class="stat-bar-label">الحد من إدارة الإنتاج وقياس الامتثال (HBR)</span>
+                                <span class="stat-bar-val">34%</span>
+                            </div>
+                            <div class="stat-track"><div class="stat-fill" data-width="34%"></div></div>
+                            <div class="stat-bar-sub">لكل من إدارة الإنتاج وامتثال الموردين</div>
+                        </div>
+                        <div class="stat-bar-card">
+                            <div class="stat-bar-top">
+                                <span class="stat-bar-label">عائد الأرباح المباشر 5%+ من الذكاء الاصطناعي</span>
+                                <span class="stat-bar-val">27%</span>
+                            </div>
+                            <div class="stat-track"><div class="stat-fill" data-width="27%"></div></div>
+                            <div class="stat-bar-sub">ارتفع من 22% في استطلاع McKinsey</div>
+                        </div>
+                        <div class="stat-bar-card">
+                            <div class="stat-bar-top">
+                                <span class="stat-bar-label">نمو قاعدة عملاء Netflix عبر التخصيص</span>
+                                <span class="stat-bar-val">+25%</span>
+                            </div>
+                            <div class="stat-track"><div class="stat-fill" data-width="25%"></div></div>
+                            <div class="stat-bar-sub">اعتماداً على خوارزميات التعلم الآلي</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="detailedTablesWrap">
+                    <h3>1. جدول مقارنة بين المجالات الأساسية المرتبطة بالذكاء الاصطناعي</h3>
+                    <p>
+                        يلخص الجدول التالي الفروق الجوهرية والتكامل بين <strong>الذكاء الاصطناعي</strong> و<strong>التعلم الآلي</strong> و<strong>علم البيانات</strong> كما وردت في التقرير البحثي:
+                    </p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>المجال التقني</th>
+                                    <th>المفهوم والتركيز الأساسي</th>
+                                    <th>أمثلة وتطبيقات عملية للمطورين</th>
+                                    <th>المصدر المرجعي</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>الذكاء الاصطناعي (AI)</strong></td>
+                                    <td>مصطلح شامل للتطبيقات التي تحاكي الإدراك البشري وتؤدي مهامًا معقدة وأتمتة ذكية.</td>
+                                    <td>التواصل مع العملاء عبر الإنترنت، الألعاب الذكية (الشطرنج و Tic-Tac-Toe)، وأتمتة المهام.</td>
+                                    <td><a href="https://www.oracle.com/middleeast-ar/developer/ai-developers/" target="_blank" rel="noopener noreferrer">Oracle AI Developers</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>التعلم الآلي (ML)</strong></td>
+                                    <td>فرع من الذكاء الاصطناعي يركز على بناء أنظمة تتعلم وتحسّن أدائها تلقائيًا من البيانات.</td>
+                                    <td>أنظمة التوصية في Netflix، التنبؤ بإنفاق العملاء، ورؤية الكمبيوتر لتحليل الأشعة السينية.</td>
+                                    <td><a href="https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/" target="_blank" rel="noopener noreferrer">Microsoft Learn AI</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>علم البيانات (Data Science)</strong></td>
+                                    <td>مجال يجمع بين الإحصاءات وعلوم الكمبيوتر والمعرفة بالأعمال لاستخلاص القيمة من البيانات.</td>
+                                    <td>تحليل البيانات الديموغرافية، تحسين الأسعار ديناميكيًا، وتجهيز بيانات تدريب النماذج.</td>
+                                    <td><a href="https://www.oracle.com/middleeast-ar/artificial-intelligence/" target="_blank" rel="noopener noreferrer">Oracle AI Basics</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>2. جدول إحصائيات ومؤشرات تبني الذكاء الاصطناعي في المؤسسات</h3>
+                    <p>
+                        يستعرض الجدول التالي أهم المؤشرات الإحصائية الواردة في البحث حول أثر تطبيق الذكاء الاصطناعي في الشركات:
+                    </p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الجهة / الدراسة</th>
+                                    <th>مجال التطبيق أو المؤشر</th>
+                                    <th>النسبة المئوية المسجلة</th>
+                                    <th>الأثر المؤسسي والنتيجة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>شركة Netflix</strong></td>
+                                    <td>التخصيص الذكي عبر التعلم الآلي</td>
+                                    <td><b>أكثر من 25%</b></td>
+                                    <td>نمو قاعدة العملاء بفضل دقة التوصيات (<a href="https://www.linkedin.com/pulse/how-netflix-uses-ai-data-conquer-world-mario-gavira/" target="_blank" rel="noopener noreferrer">دراسة Netflix</a>).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>استطلاع McKinsey (2021)</strong></td>
+                                    <td>تبني الذكاء الاصطناعي في وظيفة واحدة على الأقل</td>
+                                    <td><b>56%</b> (مقارنة بـ 50% سابقًا)</td>
+                                    <td>ارتفاع معدل الاعتماد المؤسسي على تقنيات الذكاء الاصطناعي (<a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/global-survey-the-state-of-ai-in-2021" target="_blank" rel="noopener noreferrer">تقرير McKinsey</a>).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>استطلاع McKinsey (2021)</strong></td>
+                                    <td>تحقيق 5% على الأقل من الأرباح بفضل الذكاء الاصطناعي</td>
+                                    <td><b>27%</b> (مقارنة بـ 22% سابقًا)</td>
+                                    <td>زيادة العائد المالي المباشر من استثمارات علوم البيانات (<a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/global-survey-the-state-of-ai-in-2021" target="_blank" rel="noopener noreferrer">تقرير McKinsey</a>).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>مراجعة أعمال Harvard</strong></td>
+                                    <td>الكشف عن التدخلات الأمنية وردعها</td>
+                                    <td><b>44%</b></td>
+                                    <td>المرتبة الأولى في استخدامات الشركات لحماية الأنظمة (<a href="https://hbr.org/2017/04/how-companies-are-already-using-ai" target="_blank" rel="noopener noreferrer">تقرير HBR</a>).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>مراجعة أعمال Harvard</strong></td>
+                                    <td>حل المشكلات التقنية للمستخدمين</td>
+                                    <td><b>41%</b></td>
+                                    <td>تسريع الدعم الفني ورفع كفاءة فرق تكنولوجيا المعلومات (<a href="https://hbr.org/2017/04/how-companies-are-already-using-ai" target="_blank" rel="noopener noreferrer">تقرير HBR</a>).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>مراجعة أعمال Harvard</strong></td>
+                                    <td>الحد من أعمال إدارة الإنتاج وقياس الامتثال الداخلي</td>
+                                    <td><b>34% لكل منهما</b></td>
+                                    <td>أتمتة العمليات الإنتاجية وضمان امتثال الموردين المعتمدين (<a href="https://hbr.org/2017/04/how-companies-are-already-using-ai" target="_blank" rel="noopener noreferrer">تقرير HBR</a>).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. INTERACTIVE KNOWLEDGE CHECK ================= -->
+        <section id="quiz" class="section-card">
+            <div class="section-header-row">
+                <div class="section-title-wrap">
+                    <span class="section-num">04</span>
+                    <h2>اختبار تفاعلي سريع للمفاهيم</h2>
+                </div>
+                <button type="button" class="collapse-btn" data-target="quizBody">إخفاء القسم</button>
+            </div>
+
+            <div class="section-body" id="quizBody">
+                <p>تحقق من استيعابك لأبرز الحقائق والإحصائيات الواردة في البحث عبر الإجابة عن الأسئلة التالية:</p>
+                <div class="quiz-grid" id="quizContainer">
+                    <div class="quiz-card" data-answer="1">
+                        <div class="quiz-q">1. ما النسبة المئوية للشركات التي تستخدم الذكاء الاصطناعي للكشف عن التدخلات الأمنية وردعها وفق مراجعة أعمال Harvard؟</div>
+                        <div class="quiz-options">
+                            <button type="button" class="quiz-opt" data-idx="0">27%</button>
+                            <button type="button" class="quiz-opt" data-idx="1">44%</button>
+                            <button type="button" class="quiz-opt" data-idx="2">56%</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+
+                    <div class="quiz-card" data-answer="0">
+                        <div class="quiz-q">2. أي من العبارات التالية صحيح علمياً حسب التقرير؟</div>
+                        <div class="quiz-options">
+                            <button type="button" class="quiz-opt" data-idx="0">كل تعلم آلي هو ذكاء اصطناعي، وليس كل ذكاء اصطناعي تعلماً آلياً</button>
+                            <button type="button" class="quiz-opt" data-idx="1">التعلم الآلي وعلم البيانات مصطلحان متطابقان تماماً</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+
+                    <div class="quiz-card" data-answer="2">
+                        <div class="quiz-q">3. كم ساعد التعلم الآلي شركة Netflix على تنمية قاعدة عملائها عبر التخصيص؟</div>
+                        <div class="quiz-options">
+                            <button type="button" class="quiz-opt" data-idx="0">أكثر من 5%</button>
+                            <button type="button" class="quiz-opt" data-idx="1">15% فقط</button>
+                            <button type="button" class="quiz-opt" data-idx="2">أكثر من 25%</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. REFERENCES ================= -->
+        <section id="references" class="section-card">
+            <div class="section-header-row">
+                <div class="section-title-wrap">
+                    <span class="section-num">05</span>
+                    <h2>المراجع</h2>
+                </div>
+                <button type="button" class="collapse-btn" data-target="refsBody">إخفاء القسم</button>
+            </div>
+
+            <div class="section-body" id="refsBody">
+                <ul class="references-list">
+                    <li>
+                        <a href="https://www.oracle.com/sa-ar/artificial-intelligence/what-is-ai/" target="_blank" rel="noopener noreferrer">
+                            1- حقيقية الذكاء الاصطناعي
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/" target="_blank" rel="noopener noreferrer">
+                            2- مفاهيم الذكاء الاصطناعي للمطورين والمحترفين في مجال التكنولوجيا
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://learn.microsoft.com/ar-sa/training/modules/fundamentals-generative-ai/" target="_blank" rel="noopener noreferrer">
+                            3- مقدمة في الذكاء الاصطناعي التوليدي والعوامل
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://ignite.microsoft.com/en-US/home" target="_blank" rel="noopener noreferrer">
+                            4- Microsoft Ignite
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.oracle.com/middleeast-ar/developer/ai-developers/" target="_blank" rel="noopener noreferrer">
+                            5- الذكاء الاصطناعى والمطورون
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.oracle.com/middleeast-ar/artificial-intelligence/" target="_blank" rel="noopener noreferrer">
+                            6- أساسيات الذكاء الاصطناعي
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>إعداد الطالبة: <strong>دينا محمد محمود العزب</strong> | الرقم الجامعي: <b class="mono">2502166</b> | السكشن: <b class="mono">55</b></p>
+            <p>معهد الدلتا العالي للنظم والمعلومات الإدارية والمحاسبية بالمنصورة – تحت إشراف <strong>دكتورة / مها زغلول</strong></p>
+        </footer>
+
+    </main>
+
+    <script>
+        /* ================= 1. GATE CONSTELLATION CANVAS & WELCOME FLOW ================= */
+        (function initGate() {
+            const gate = document.getElementById('welcomeGate');
+            const gateCanvas = document.getElementById('gateCanvas');
+            const ctx = gateCanvas.getContext('2d');
+            let width = 0, height = 0;
+            const mouse = { x: -999, y: -999 };
+            const nodes = [];
+
+            function resizeGate() {
+                width = gateCanvas.width = window.innerWidth;
+                height = gateCanvas.height = window.innerHeight;
+            }
+            resizeGate();
+            window.addEventListener('resize', resizeGate);
+
+            for (let i = 0; i < 42; i++) {
+                nodes.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 2 + 1.2
+                });
+            }
+
+            gate.addEventListener('mousemove', function (e) {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            function drawGate() {
+                if (gate.classList.contains('dismissed')) return;
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < 0 || n.x > width) n.vx *= -1;
+                    if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                    const dxM = n.x - mouse.x;
+                    const dyM = n.y - mouse.y;
+                    const distM = Math.hypot(dxM, dyM);
+                    const highlight = distM < 180 ? 1 - distM / 180 : 0;
+
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r + highlight * 2, 0, Math.PI * 2);
+                    ctx.fillStyle = highlight > 0.1 ? 'rgba(224, 122, 95, 0.85)' : 'rgba(86, 180, 211, 0.4)';
+                    ctx.fill();
+
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const m = nodes[j];
+                        const d = Math.hypot(n.x - m.x, n.y - m.y);
+                        if (d < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(n.x, n.y);
+                            ctx.lineTo(m.x, m.y);
+                            ctx.strokeStyle = 'rgba(86, 180, 211, ' + (0.16 * (1 - d / 130)) + ')';
+                            ctx.stroke();
+                        }
+                    }
+                    if (distM < 170) {
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = 'rgba(224, 122, 95, ' + (0.4 * (1 - distM / 170)) + ')';
+                        ctx.stroke();
+                    }
+                }
+                requestAnimationFrame(drawGate);
+            }
+            requestAnimationFrame(drawGate);
+
+            const visitorInput = document.getElementById('visitorNameInput');
+            const gateWelcomeBtn = document.getElementById('gateWelcomeBtn');
+            const gateOutput = document.getElementById('gateWelcomeOutput');
+            const gateText = document.getElementById('gateWelcomeText');
+            const enterBtn = document.getElementById('enterMainSiteBtn');
+            const inPageBox = document.getElementById('inPageWelcomeBox');
+
+            function buildGreeting(name) {
+                const clean = (name || '').trim();
+                const prefix = clean ? ('أهلاً بك يا ' + clean + '!') : 'أهلاً بك في البحث الأكاديمي التفاعلي!';
+                return prefix + ' يسعدنا زيارتك لمشروع مقرر تطبيقات الإنترنت والمنصات الإلكترونية: «الذكاء الاصطناعي للمطورين»، إعداد الطالبة دينا محمد محمود العزب (2502166) تحت إشراف د. مها زغلول.';
+            }
+
+            gateWelcomeBtn.addEventListener('click', function () {
+                const msg = buildGreeting(visitorInput.value);
+                gateText.textContent = msg;
+                gateOutput.classList.add('visible');
+                inPageBox.textContent = msg;
+                inPageBox.classList.add('show');
+            });
+
+            enterBtn.addEventListener('click', function () {
+                gate.classList.add('dismissed');
+                document.body.classList.remove('gate-locked');
+            });
+
+            document.getElementById('inPageWelcomeBtn').addEventListener('click', function () {
+                const msg = buildGreeting(visitorInput.value);
+                inPageBox.textContent = msg;
+                inPageBox.classList.add('show');
+            });
+
+            document.getElementById('reopenGateBtn').addEventListener('click', function () {
+                gate.classList.remove('dismissed');
+                document.body.classList.add('gate-locked');
+                requestAnimationFrame(drawGate);
+            });
+        })();
+
+        /* ================= 2. HERO MOUSE-REVEAL INTERACTIVE IMAGE ================= */
+        (function initHeroReveal() {
+            const stage = document.getElementById('revealStage');
+            const canvas = document.getElementById('heroRevealCanvas');
+            const ctx = canvas.getContext('2d');
+            const coordsLabel = document.getElementById('revealCoords');
+            const fullBtn = document.getElementById('revealFullBtn');
+
+            const img = new Image();
+            img.src = 'ai-developer.jpg';
+
+            let pointer = { x: 240, y: 180, active: false };
+            let revealFull = false;
+            let radius = 0;
+            let targetRadius = 0;
+
+            function drawReveal() {
+                if (!img.complete) {
+                    requestAnimationFrame(drawReveal);
+                    return;
+                }
+                const w = canvas.width;
+                const h = canvas.height;
+                targetRadius = revealFull ? Math.max(w, h) : (pointer.active ? 115 : 48);
+                radius += (targetRadius - radius) * 0.14;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Base blueprint / monochrome layer
+                ctx.save();
+                ctx.filter = 'grayscale(100%) contrast(1.15) brightness(0.32)';
+                ctx.drawImage(img, 0, 0, w, h);
+                ctx.restore();
+
+                // Technical grid lines over dark base
+                ctx.strokeStyle = 'rgba(86, 180, 211, 0.16)';
+                ctx.lineWidth = 1;
+                for (let gx = 0; gx < w; gx += 30) {
+                    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+                }
+                for (let gy = 0; gy < h; gy += 30) {
+                    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+                }
+
+                // Revealed full-color layer inside magnetic aperture
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(pointer.x, pointer.y, radius, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(img, 0, 0, w, h);
+                ctx.restore();
+
+                // Crisp aperture ring
+                if (!revealFull) {
+                    ctx.beginPath();
+                    ctx.arc(pointer.x, pointer.y, radius, 0, Math.PI * 2);
+                    ctx.strokeStyle = '#E07A5F';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                requestAnimationFrame(drawReveal);
+            }
+
+            img.onload = function () {
+                requestAnimationFrame(drawReveal);
+            };
+
+            function updatePointer(clientX, clientY) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                pointer.x = (clientX - rect.left) * scaleX;
+                pointer.y = (clientY - rect.top) * scaleY;
+                pointer.active = true;
+
+                // Subtle 3D tilt
+                const tiltX = ((clientY - rect.top) / rect.height - 0.5) * -8;
+                const tiltY = ((clientX - rect.left) / rect.width - 0.5) * 8;
+                stage.style.transform = 'perspective(800px) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
+
+                const pct = revealFull ? 100 : Math.min(99, Math.round((pointer.x / canvas.width) * 100));
+                coordsLabel.textContent = 'X:' + Math.round(pointer.x) + ' Y:' + Math.round(pointer.y) + ' • ' + pct + '%';
+            }
+
+            stage.addEventListener('mousemove', function (e) { updatePointer(e.clientX, e.clientY); });
+            stage.addEventListener('touchmove', function (e) {
+                if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            stage.addEventListener('mouseleave', function () {
+                pointer.active = false;
+                stage.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+            });
+
+            fullBtn.addEventListener('click', function () {
+                revealFull = !revealFull;
+                fullBtn.textContent = revealFull ? 'وضع العدسة' : 'إظهار كامل';
+                coordsLabel.textContent = revealFull ? 'REVEAL: 100% COMPLETE' : 'حرك الماوس لاكتشاف الصورة';
+            });
+        })();
+
+        /* ================= 3. SCROLL-SYNCHRONIZED 60FPS CANVAS VIDEO SCRUBBERS ================= */
+        (function initVideoScrubbers() {
+            const configs = [
+                {
+                    id: 'dev',
+                    src: 'sprites/ai-developer-sprite.webp'
+                },
+                {
+                    id: 'ent',
+                    src: 'sprites/ai-enterprise-sprite.webp'
+                },
+                {
+                    id: 'train',
+                    src: 'sprites/ai-training-sprite.webp'
+                }
+            ];
+
+            const COLS = 6;
+            const ROWS = 8;
+            const TOTAL_FRAMES = 48;
+            const FRAME_W = 480;
+            const FRAME_H = 270;
+
+            const scrubbers = configs.map(function (cfg) {
+                const canvas = document.getElementById('canvas-' + cfg.id);
+                const ctx = canvas.getContext('2d');
+                const range = document.getElementById('range-' + cfg.id);
+                const label = document.getElementById('frameLabel-' + cfg.id);
+                const playBtn = document.querySelector('[data-play="' + cfg.id + '"]');
+                const moduleEl = document.querySelector('[data-scrub-id="' + cfg.id + '"]');
+
+                const img = new Image();
+                img.src = cfg.src;
+
+                const state = {
+                    id: cfg.id,
+                    img: img,
+                    ctx: ctx,
+                    canvas: canvas,
+                    range: range,
+                    label: label,
+                    playBtn: playBtn,
+                    moduleEl: moduleEl,
+                    current: 0,
+                    target: 0,
+                    playing: false,
+                    manualOverride: false
+                };
+
+                img.onload = function () {
+                    drawFrame(state, 0);
+                };
+
+                range.addEventListener('input', function () {
+                    state.playing = false;
+                    state.playBtn.textContent = 'تشغيل تلقائي';
+                    state.manualOverride = true;
+                    state.target = Number(range.value);
+                });
+
+                playBtn.addEventListener('click', function () {
+                    state.playing = !state.playing;
+                    state.manualOverride = state.playing;
+                    playBtn.textContent = state.playing ? 'إيقاف مؤقت' : 'تشغيل تلقائي';
+                });
+
+                return state;
+            });
+
+            function drawFrame(s, frameIdx) {
+                if (!s.img.complete) return;
+                const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameIdx)));
+                const col = clamped % COLS;
+                const row = Math.floor(clamped / COLS);
+                s.ctx.clearRect(0, 0, s.canvas.width, s.canvas.height);
+                s.ctx.drawImage(
+                    s.img,
+                    col * FRAME_W, row * FRAME_H, FRAME_W, FRAME_H,
+                    0, 0, s.canvas.width, s.canvas.height
+                );
+                const numStr = (clamped + 1).toString().padStart(2, '0');
+                s.label.textContent = 'FRAME ' + numStr + ' / 48';
+                if (Number(s.range.value) !== clamped) {
+                    s.range.value = clamped;
+                }
+            }
+
+            function updateScrollTargets() {
+                const vh = window.innerHeight || 800;
+                scrubbers.forEach(function (s) {
+                    if (s.playing) return;
+                    const rect = s.moduleEl.getBoundingClientRect();
+                    // Map element traversal through viewport [vh * 0.9 -> -rect.height * 0.2] to [0 -> 47]
+                    const start = vh * 0.88;
+                    const end = -rect.height * 0.15;
+                    const progress = (start - rect.top) / (start - end);
+                    if (progress >= 0 && progress <= 1) {
+                        s.manualOverride = false;
+                        s.target = progress * (TOTAL_FRAMES - 1);
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateScrollTargets, { passive: true });
+
+            function tick() {
+                scrubbers.forEach(function (s) {
+                    if (s.playing) {
+                        s.target = (s.target + 0.35) % TOTAL_FRAMES;
+                    }
+                    const diff = s.target - s.current;
+                    if (Math.abs(diff) > 0.05) {
+                        s.current += diff * 0.18;
+                        drawFrame(s, s.current);
+                    }
+                });
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        })();
+
+        /* ================= 4. THEME, FONT SIZE, COLLAPSE, STATS & QUIZ ================= */
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        themeToggleBtn.addEventListener('click', function () {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeToggleBtn.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+        });
+
+        let currentFontSize = 16;
+        document.getElementById('fontIncreaseBtn').addEventListener('click', function () {
+            if (currentFontSize < 20) {
+                currentFontSize += 1;
+                document.documentElement.style.setProperty('--base-size', currentFontSize + 'px');
+            }
+        });
+        document.getElementById('fontDecreaseBtn').addEventListener('click', function () {
+            if (currentFontSize > 13) {
+                currentFontSize -= 1;
+                document.documentElement.style.setProperty('--base-size', currentFontSize + 'px');
+            }
+        });
+
+        // Section collapse/expand
+        document.querySelectorAll('.collapse-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const target = document.getElementById(btn.dataset.target);
+                if (!target) return;
+                const collapsed = target.classList.toggle('collapsed');
+                btn.textContent = collapsed ? 'إظهار القسم' : 'إخفاء القسم';
+            });
+        });
+
+        // View switcher in Tables & Stats
+        document.querySelectorAll('.switch-tab').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.switch-tab').forEach(function (t) { t.classList.remove('active'); });
+                tab.classList.add('active');
+                const view = tab.dataset.view;
+                document.getElementById('interactiveBarsWrap').style.display = (view === 'tables') ? 'none' : 'block';
+                document.getElementById('detailedTablesWrap').style.display = (view === 'bars') ? 'none' : 'block';
+            });
+        });
+
+        // Animate stat bars on scroll into view
+        const statFills = document.querySelectorAll('.stat-fill');
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    el.style.width = el.dataset.width;
+                    observer.unobserve(el);
+                }
+            });
+        }, { threshold: 0.25 });
+        statFills.forEach(function (el) { observer.observe(el); });
+
+        // Interactive Quiz
+        document.querySelectorAll('.quiz-card').forEach(function (card) {
+            const correctIdx = Number(card.dataset.answer);
+            const feedback = card.querySelector('.quiz-feedback');
+            const buttons = card.querySelectorAll('.quiz-opt');
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const idx = Number(btn.dataset.idx);
+                    buttons.forEach(function (b) { b.classList.remove('correct', 'wrong'); });
+                    if (idx === correctIdx) {
+                        btn.classList.add('correct');
+                        feedback.textContent = 'إجابة صحيحة! موثقة وفق بيانات البحث.';
+                        feedback.style.color = '#16A34A';
+                    } else {
+                        btn.classList.add('wrong');
+                        feedback.textContent = 'إجابة غير دقيقة — حاول مراجعة القسم المذكور في البحث.';
+                        feedback.style.color = '#DC2626';
+                    }
+                });
+            });
+        });
+
+        // Reading progress bar & active nav link
+        window.addEventListener('scroll', function () {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            const bar = document.getElementById('readingProgress');
+            if (bar) bar.style.width = scrolled + '%';
+        }, { passive: true });
+    </script>
+</body>
+</html>
